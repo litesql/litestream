@@ -3550,7 +3550,7 @@ func TestDirectoryMonitor_DetectsRecreatedDatabase(t *testing.T) {
 		t.Fatalf("failed to restore recreated database: %v", err)
 	}
 
-	restored, err := sql.Open("sqlite", opt.OutputPath)
+	restored, err := sql.Open("sqlite-hctree", opt.OutputPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3728,7 +3728,7 @@ func TestDirectoryMonitor_MetaDir(t *testing.T) {
 func createWALSQLiteDB(t *testing.T, path, value string) {
 	t.Helper()
 
-	db, err := sql.Open("sqlite", path)
+	db, err := sql.Open("sqlite-hctree", path)
 	if err != nil {
 		t.Fatal(err)
 	}

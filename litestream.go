@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
+	_ "github.com/litesql/sqlite"
 	"github.com/superfly/ltx"
-	_ "modernc.org/sqlite"
 )
 
 // Naming constants.

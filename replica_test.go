@@ -348,7 +348,7 @@ func TestReplica_Follow_SnapshotGapRecovery(t *testing.T) {
 	}
 
 	// Verify follower database contains all rows including row 99.
-	rdb, err := sql.Open("sqlite", followPath)
+	rdb, err := sql.Open("sqlite-hctree", followPath)
 	if err != nil {
 		t.Fatal(err)
 	}

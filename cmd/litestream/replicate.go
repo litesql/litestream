@@ -30,8 +30,9 @@ import (
 
 // ReplicateCommand represents a command that continuously replicates SQLite databases.
 type ReplicateCommand struct {
-	cmd    *exec.Cmd  // subcommand
-	execCh chan error // subcommand error channel
+	cmd      *exec.Cmd     // subcommand
+	execCh   chan error    // subcommand error channel
+	execDone chan struct{} // closed once cmd.Wait() finishes reaping subcommand
 
 	// One-shot replication flags
 	once             bool // replicate once and exit
@@ -140,6 +141,8 @@ func (c *ReplicateCommand) runUntilStopped(ctx context.Context, signals <-chan o
 		if c.cmd != nil && c.cmd.Process != nil {
 			if err := c.cmd.Process.Kill(); err != nil && !errors.Is(err, os.ErrProcessDone) {
 				result = errors.Join(result, fmt.Errorf("kill exec process: %w", err))
+			} else if c.execDone != nil {
+				<-c.execDone
 			}
 		}
 	default:
@@ -525,7 +528,12 @@ func (c *ReplicateCommand) Run(ctx context.Context) (err error) {
 		if err := c.cmd.Start(); err != nil {
 			return fmt.Errorf("cannot start exec command: %w", err)
 		}
-		go func() { c.execCh <- c.cmd.Wait() }()
+		execDone := make(chan struct{})
+		c.execDone = execDone
+		go func() {
+			defer close(execDone)
+			c.execCh <- c.cmd.Wait()
+		}()
 	} else if c.once {
 		// Run one-shot replication in a goroutine so the caller can wait on execCh.
 		go c.runOnce(ctx)

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"modernc.org/sqlite"
+	"github.com/litesql/sqlite"
 
 	"github.com/benbjohnson/litestream"
 	"github.com/benbjohnson/litestream/internal/testingutil"
@@ -158,7 +158,7 @@ func testDBWriterKilledBeforeWALIndexUpdate(t *testing.T, unusableHeader string)
 
 func TestDB_ClosePreservesWALLocks(t *testing.T) {
 	if args := os.Args; len(args) >= 3 && args[len(args)-2] == "--" {
-		sqldb, err := sql.Open("sqlite", args[len(args)-1]+"?_pragma=busy_timeout(25)")
+		sqldb, err := sql.Open("sqlite-hctree", args[len(args)-1]+"?_pragma=busy_timeout(25)")
 		if err != nil {
 			t.Fatal(err)
 		}

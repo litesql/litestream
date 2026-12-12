@@ -25,7 +25,7 @@ import (
 
 	"github.com/benbjohnson/litestream/internal"
 
-	_ "modernc.org/sqlite"
+	_ "github.com/litesql/sqlite"
 )
 
 func TestReplica_ApplyNewLTXFiles_FillGapWithOverlappingCompactedFile(t *testing.T) {
@@ -437,7 +437,7 @@ func ltxFixtureKey(level int, minTXID, maxTXID ltx.TXID) string {
 func mustCreateValidSQLiteDB(tb testing.TB) string {
 	tb.Helper()
 	dbPath := filepath.Join(tb.TempDir(), "test.db")
-	db, err := sql.Open("sqlite", dbPath)
+	db, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		tb.Fatal(err)
 	}
@@ -584,7 +584,7 @@ func TestApplyLTXFile_ChangeCounter(t *testing.T) {
 func TestApplyLTXFile_OpenConnection(t *testing.T) {
 	ctx := context.Background()
 	path := filepath.Join(t.TempDir(), "source.db")
-	db, err := sql.Open("sqlite", path)
+	db, err := sql.Open("sqlite-hctree", path)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -607,7 +607,7 @@ func TestApplyLTXFile_OpenConnection(t *testing.T) {
 	if err := f.Truncate(int64(len(replicaData))); err != nil {
 		t.Fatal(err)
 	}
-	reader, err := sql.Open("sqlite", f.Name())
+	reader, err := sql.Open("sqlite-hctree", f.Name())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1034,7 +1034,7 @@ func (w *spillObservingWriter) Write(p []byte) (int, error) {
 
 func TestApplyLTXFile_Readers(t *testing.T) {
 	if i := slices.Index(os.Args, "--follow-reader"); i >= 0 {
-		db, err := sql.Open("sqlite", os.Args[i+1])
+		db, err := sql.Open("sqlite-hctree", os.Args[i+1])
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -1114,7 +1114,7 @@ func TestApplyLTXFile_Readers(t *testing.T) {
 			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 			defer cancel()
 			path := filepath.Join(t.TempDir(), "source.db")
-			source, err := sql.Open("sqlite", path)
+			source, err := sql.Open("sqlite-hctree", path)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1852,7 +1852,7 @@ func setupGapHealInternalDB(t *testing.T, txCount int) (*DB, *Replica, *gapHealR
 		}
 	})
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}

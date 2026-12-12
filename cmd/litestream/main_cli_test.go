@@ -330,7 +330,7 @@ func TestReplicateShutdown(t *testing.T) {
 			}
 			dir := t.TempDir()
 			dbPath := filepath.Join(dir, "db")
-			db, err := sql.Open("sqlite", dbPath)
+			db, err := sql.Open("sqlite-hctree", dbPath)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -423,7 +423,7 @@ func TestReplicateShutdown(t *testing.T) {
 					}
 					time.Sleep(10 * time.Millisecond)
 				}
-				db, err := sql.Open("sqlite", dbPath)
+				db, err := sql.Open("sqlite-hctree", dbPath)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -484,7 +484,7 @@ func TestReplicateShutdown(t *testing.T) {
 				if err := (&RestoreCommand{}).Run(t.Context(), []string{"-o", restored, "file://" + filepath.Join(dir, "replica")}); err != nil {
 					t.Fatal(err)
 				}
-				db, err := sql.Open("sqlite", restored)
+				db, err := sql.Open("sqlite-hctree", restored)
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -769,7 +769,7 @@ func TestReplicateCLI_StartupLogNoDuplicateLevelKey(t *testing.T) {
 		t.Run(format, func(t *testing.T) {
 			tmpDir := t.TempDir()
 			dbPath := filepath.Join(tmpDir, "test.db")
-			sqldb, err := sql.Open("sqlite", dbPath)
+			sqldb, err := sql.Open("sqlite-hctree", dbPath)
 			if err != nil {
 				t.Fatal(err)
 			}

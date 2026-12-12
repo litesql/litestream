@@ -28,7 +28,7 @@ func TestServer_HandleSync_QueuedCancellation(t *testing.T) {
 				db.Replica.MonitorEnabled = false
 				require.NoError(t, db.Open())
 				t.Cleanup(func() { require.NoError(t, db.Close(context.Background())) })
-				sqldb, err := sql.Open("sqlite", db.Path())
+				sqldb, err := sql.Open("sqlite-hctree", db.Path())
 				require.NoError(t, err)
 				defer func() { require.NoError(t, sqldb.Close()) }()
 				_, err = sqldb.Exec("PRAGMA journal_mode = wal; CREATE TABLE t (id INTEGER)")

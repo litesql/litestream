@@ -20,11 +20,11 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/litesql/sqlite"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
 	"github.com/superfly/ltx"
 	"golang.org/x/sync/semaphore"
-	"modernc.org/sqlite"
 
 	"github.com/benbjohnson/litestream/internal"
 )
@@ -1207,6 +1207,11 @@ func (db *DB) initLocal(ctx context.Context) (err error) {
 	}
 	db.dirInfo = fi
 
+	// Track whether a populated WAL already existed before initLocal opens the DB
+	// so pre-existing WAL frames are never checkpointed during initialization.
+	walFi, walErr := os.Stat(db.WALPath())
+	walExisted := walErr == nil && walFi.Size() >= WALHeaderSize
+
 	dsn := fmt.Sprintf("%s?_pragma=busy_timeout(%d)&_pragma=wal_autocheckpoint(0)",
 		sqliteFileURI(db.path), db.BusyTimeout.Milliseconds())
 
@@ -1254,17 +1259,26 @@ func (db *DB) initLocal(ctx context.Context) (err error) {
 		return fmt.Errorf("create _litestream_lock table: %w", err)
 	}
 
-	// Start a long-running read transaction to prevent other transactions
-	// from checkpointing.
-	if err := db.acquireReadLock(ctx); err != nil {
-		return fmt.Errorf("acquire read lock: %w", err)
-	}
-
 	// Read page size.
 	if err := db.db.QueryRowContext(ctx, `PRAGMA page_size;`).Scan(&db.pageSize); err != nil {
 		return fmt.Errorf("read page size: %w", err)
 	} else if db.pageSize <= 0 {
 		return fmt.Errorf("invalid db page size: %d", db.pageSize)
+	}
+
+	// If initLocal itself created the WAL and the driver left an uninitialized
+	// (0, 0) salt pair, rotate the WAL before acquiring the long-running read
+	// lock so newly created or recreated databases get a distinct salt.
+	if !walExisted {
+		if err := db.rotateZeroSaltWAL(ctx); err != nil {
+			return err
+		}
+	}
+
+	// Start a long-running read transaction to prevent other transactions
+	// from checkpointing.
+	if err := db.acquireReadLock(ctx); err != nil {
+		return fmt.Errorf("acquire read lock: %w", err)
 	}
 
 	// Ensure meta directory structure exists.
@@ -1760,6 +1774,32 @@ func (db *DB) ensureWALExists(ctx context.Context) (err error) {
 	return db.bumpLitestreamSeq(ctx)
 }
 
+// rotateZeroSaltWAL checkpoints and restarts the WAL when its header carries an
+// all-zero salt pair (0, 0). Drivers such as github.com/litesql/sqlite leave the
+// initial WAL generation salt zeroed until the first restart/checkpoint, which
+// would otherwise collide across newly created or recreated databases.
+func (db *DB) rotateZeroSaltWAL(ctx context.Context) error {
+	if err := db.ensureWALExists(ctx); err != nil {
+		return fmt.Errorf("ensure wal exists: %w", err)
+	}
+
+	hdr, err := readWALHeader(db.WALPath())
+	if os.IsNotExist(err) || errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {
+		return nil
+	} else if err != nil {
+		return fmt.Errorf("read wal header: %w", err)
+	}
+	if binary.BigEndian.Uint32(hdr[16:]) != 0 || binary.BigEndian.Uint32(hdr[20:]) != 0 {
+		return nil
+	}
+
+	var busy, logFrames, checkpointedFrames int
+	if err := db.db.QueryRowContext(ctx, `PRAGMA wal_checkpoint(TRUNCATE);`).Scan(&busy, &logFrames, &checkpointedFrames); err != nil {
+		return fmt.Errorf("checkpoint zero-salt wal: %w", err)
+	}
+	return nil
+}
+
 // checkDatabaseBehindReplica detects when a database has been restored to an
 // earlier state and the replica has a higher TXID. This handles issue #781.
 //
@@ -1906,8 +1946,8 @@ func (db *DB) verifyWithExecutor(ctx context.Context, exec *syncExecutor, proof 
 	salt1 := binary.BigEndian.Uint32(hdr0[16:])
 	salt2 := binary.BigEndian.Uint32(hdr0[20:])
 	saltMatch := salt1 == info.salt1 && salt2 == info.salt2
-	if info.offset > fi.Size() || !saltMatch {
-		proven := proof != nil && proof.pos == exec.pos &&
+	if info.offset == 0 || info.offset > fi.Size() || !saltMatch {
+		proven := info.offset > 0 && proof != nil && proof.pos == exec.pos &&
 			proof.offset == info.offset && proof.salt1 == info.salt1 && proof.salt2 == info.salt2 &&
 			salt1 == proof.salt1+1
 		if proven && proof.backfilledReader != nil && proof.backfilledReader != db.rtx {
@@ -1933,7 +1973,9 @@ func (db *DB) verifyWithExecutor(ctx context.Context, exec *syncExecutor, proof 
 			}
 		}
 		info.reason = "wal salt reset"
-		if info.offset > fi.Size() {
+		if info.offset == 0 {
+			info.reason = "wal offset unset"
+		} else if info.offset > fi.Size() {
 			info.reason = "wal truncated"
 		}
 		info.offset = WALHeaderSize
@@ -3111,8 +3153,10 @@ func (db *DB) snapshotWALEndOffset(pos ltx.Pos) (int64, error) {
 	if salt1 != dec.Header().WALSalt1 || salt2 != dec.Header().WALSalt2 {
 		return WALHeaderSize, nil
 	}
-
-	return dec.Header().WALOffset + dec.Header().WALSize, nil
+	if endOffset := dec.Header().WALOffset + dec.Header().WALSize; endOffset >= WALHeaderSize {
+		return endOffset, nil
+	}
+	return WALHeaderSize, nil
 }
 
 func (db *DB) snapshotReader(ctx context.Context, pos *snapshotReadPosition) (io.ReadCloser, error) {

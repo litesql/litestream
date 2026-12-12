@@ -22,8 +22,8 @@ import (
 	"testing"
 	"time"
 
+	_ "github.com/litesql/sqlite"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	_ "modernc.org/sqlite"
 
 	"github.com/benbjohnson/litestream"
 	"github.com/benbjohnson/litestream/file"
@@ -36,7 +36,7 @@ func setupMCPFixture(t *testing.T, dbName string) (dbPath, replicaDir, configPat
 	dbPath = filepath.Join(dir, dbName)
 	replicaDir = filepath.Join(dir, "replica")
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -302,7 +302,7 @@ func TestMCPInProcessToolsWithoutPATH(t *testing.T) {
 			t.Fatal("expected non-empty txid")
 		}
 
-		sqldb, err := sql.Open("sqlite", outPath)
+		sqldb, err := sql.Open("sqlite-hctree", outPath)
 		if err != nil {
 			t.Fatal(err)
 		}

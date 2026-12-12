@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	_ "github.com/litesql/sqlite"
 	"github.com/superfly/ltx"
-	_ "modernc.org/sqlite"
 
 	"github.com/benbjohnson/litestream"
 )

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	_ "modernc.org/sqlite"
+	_ "github.com/litesql/sqlite"
 
 	"github.com/benbjohnson/litestream"
 	"github.com/benbjohnson/litestream/file"
@@ -90,7 +90,7 @@ func TestLibraryExampleFileBackend(t *testing.T) {
 }
 
 func openAppDB(ctx context.Context, path string) (*sql.DB, error) {
-	db, err := sql.Open("sqlite", path)
+	db, err := sql.Open("sqlite-hctree", path)
 	if err != nil {
 		return nil, err
 	}

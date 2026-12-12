@@ -57,7 +57,7 @@ func TestStore_SyncDB_ConcurrentCapture(t *testing.T) {
 	require.Greater(t, uint64(local.TXID), result.TXID, "later writes belong to a subsequent sync")
 	outputPath := filepath.Join(t.TempDir(), "restored.db")
 	require.NoError(t, db.Replica.Restore(ctx, litestream.RestoreOptions{OutputPath: outputPath, TXID: ltx.TXID(result.TXID)}))
-	restoredDB, err := sql.Open("sqlite", outputPath)
+	restoredDB, err := sql.Open("sqlite-hctree", outputPath)
 	require.NoError(t, err)
 	defer func() { require.NoError(t, restoredDB.Close()) }()
 	var values []int

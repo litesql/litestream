@@ -22,11 +22,11 @@ import (
 	"testing/synctest"
 	"time"
 
+	"github.com/litesql/sqlite"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/superfly/ltx"
 	"golang.org/x/sync/semaphore"
-	"modernc.org/sqlite"
 
 	"github.com/benbjohnson/litestream/internal"
 )
@@ -406,7 +406,7 @@ func TestReplica_SyncOnceLimitsLTXFiles(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -494,7 +494,7 @@ func TestReplicaMonitor_DrainsLimitedBacklogWithoutWaitingForInterval(t *testing
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -660,7 +660,7 @@ func TestDB_SyncChunksWALAtCommitBoundary(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -723,7 +723,7 @@ func TestDB_SyncTruncateCheckpointFiresDuringChunkedCatchUp(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -798,7 +798,7 @@ func TestDB_CheckpointPassiveRestartSkipsTruncate(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -876,7 +876,7 @@ func TestDB_CheckpointTruncateSkipsRepeatedPassiveWithoutProgress(t *testing.T) 
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1126,7 +1126,7 @@ func TestDB_SnapshotReaderStaleWALOffset(t *testing.T) {
 				}
 			}()
 
-			sqldb, err := sql.Open("sqlite", dbPath)
+			sqldb, err := sql.Open("sqlite-hctree", dbPath)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1225,7 +1225,7 @@ func TestDB_SnapshotReaderStaleWALOffset(t *testing.T) {
 			if err := os.WriteFile(restoredPath, restored.Bytes(), 0600); err != nil {
 				t.Fatal(err)
 			}
-			restoredDB, err := sql.Open("sqlite", restoredPath)
+			restoredDB, err := sql.Open("sqlite-hctree", restoredPath)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1362,7 +1362,7 @@ func TestDB_Sync_UpdatesMetrics(t *testing.T) {
 	}()
 
 	// Open SQL connection
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1455,7 +1455,7 @@ func TestDB_Checkpoint_UpdatesMetrics(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1521,7 +1521,7 @@ func TestDB_ReplicaSync_OperationMetrics(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1580,7 +1580,7 @@ func TestDB_Sync_ErrorMetrics(t *testing.T) {
 	}
 	defer func() { _ = db.Close(context.Background()) }()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1690,7 +1690,7 @@ func TestDB_SyncReturnsDiskFullErrorForLTXStaging(t *testing.T) {
 			}
 			defer func() { _ = db.Close(context.Background()) }()
 
-			sqldb, err := sql.Open("sqlite", dbPath)
+			sqldb, err := sql.Open("sqlite-hctree", dbPath)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -1765,7 +1765,7 @@ func TestDB_DiskFullGaugeResetsOnOtherSyncErrors(t *testing.T) {
 	}
 	defer func() { _ = db.Close(context.Background()) }()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1829,7 +1829,7 @@ func TestDB_MonitorRetriesAndRecoversFromLTXStagingDiskFull(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1956,7 +1956,7 @@ func TestDB_Checkpoint_ErrorMetrics(t *testing.T) {
 	}
 	defer func() { _ = db.Close(context.Background()) }()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2005,7 +2005,7 @@ func TestDB_L0RetentionMetrics(t *testing.T) {
 	}
 	defer func() { _ = db.Close(context.Background()) }()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2068,7 +2068,7 @@ func TestDB_Verify_WALOffsetAtHeader(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2190,7 +2190,7 @@ func TestDB_Verify_WALOffsetAtHeader_SaltMismatch(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2292,10 +2292,150 @@ func TestDB_Verify_WALOffsetAtHeader_SaltMismatch(t *testing.T) {
 	}
 }
 
+func TestDB_Verify_UnsetWALOffset(t *testing.T) {
+	dir := t.TempDir()
+	dbPath := filepath.Join(dir, "db")
+
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sqldb.Close()
+
+	// Populate the WAL before opening DB so a pre-existing (0, 0) WAL salt is preserved.
+	if _, err := sqldb.Exec(`PRAGMA journal_mode = wal; CREATE TABLE t (id INT); INSERT INTO t VALUES (1);`); err != nil {
+		t.Fatal(err)
+	}
+
+	db := NewDB(dbPath)
+	db.MonitorInterval = 0
+	db.Replica = NewReplica(db)
+	db.Replica.Client = &testReplicaClient{dir: t.TempDir()}
+	db.Replica.MonitorEnabled = false
+	if err := db.Open(); err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := db.Close(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+	}()
+
+	if err := db.Sync(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+
+	pos, err := db.Pos()
+	if err != nil {
+		t.Fatal(err)
+	}
+	nextTXID := pos.TXID + 1
+
+	ltxPath := db.LTXPath(0, nextTXID, nextTXID)
+	f, err := os.Create(ltxPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	enc, err := ltx.NewEncoder(f)
+	if err != nil {
+		f.Close()
+		t.Fatal(err)
+	}
+	// An LTX header with WALOffset=0, WALSize=0, WALSalt=(0,0) carries no WAL
+	// position and must trigger a snapshot even if the active WAL also has (0,0)
+	// salts, rather than underflowing prevWALOffset.
+	if err := enc.EncodeHeader(ltx.Header{
+		Version:   ltx.Version,
+		Flags:     ltx.HeaderFlagNoChecksum,
+		PageSize:  uint32(db.pageSize),
+		Commit:    2,
+		MinTXID:   nextTXID,
+		MaxTXID:   nextTXID,
+		Timestamp: 1000000,
+		WALOffset: 0,
+		WALSize:   0,
+		WALSalt1:  0,
+		WALSalt2:  0,
+	}); err != nil {
+		f.Close()
+		t.Fatal(err)
+	}
+	if err := enc.EncodePage(ltx.PageHeader{Pgno: 1}, make([]byte, db.pageSize)); err != nil {
+		f.Close()
+		t.Fatal(err)
+	}
+	if err := enc.Close(); err != nil {
+		f.Close()
+		t.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+	db.invalidatePosCache()
+
+	info, err := db.verify(context.Background(), &db.syncState)
+	if err != nil {
+		t.Fatalf("verify() returned error: %v", err)
+	}
+	if info.offset != WALHeaderSize {
+		t.Errorf("expected offset=%d, got %d", WALHeaderSize, info.offset)
+	}
+	if !info.snapshotting {
+		t.Error("expected snapshotting=true when WAL offset is unset")
+	}
+	if info.reason != "wal offset unset" {
+		t.Errorf("expected reason='wal offset unset', got %q", info.reason)
+	}
+}
+
+func TestDB_InitLocal_RotatesZeroSaltOnFreshWAL(t *testing.T) {
+	dir := t.TempDir()
+	dbPath := filepath.Join(dir, "db")
+
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sqldb.Exec(`PRAGMA journal_mode = wal; CREATE TABLE t (v TEXT); INSERT INTO t VALUES ('initial');`); err != nil {
+		t.Fatal(err)
+	}
+	if err := sqldb.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	db := NewDB(dbPath)
+	db.MonitorInterval = 0
+	db.Replica = NewReplica(db)
+	db.Replica.Client = &testReplicaClient{dir: t.TempDir()}
+	db.Replica.MonitorEnabled = false
+	if err := db.Open(); err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := db.Close(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+	}()
+
+	if err := db.Sync(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+
+	hdr, err := readWALHeader(db.WALPath())
+	if err != nil {
+		t.Fatal(err)
+	}
+	salt1 := binary.BigEndian.Uint32(hdr[16:])
+	salt2 := binary.BigEndian.Uint32(hdr[20:])
+	if salt1 == 0 && salt2 == 0 {
+		t.Fatal("expected non-zero WAL salt when initLocal creates a fresh WAL")
+	}
+}
+
 func TestDB_execCheckpoint_ReacquireError(t *testing.T) {
 	db := NewDB(filepath.Join(t.TempDir(), "db"))
 	var err error
-	if db.db, err = sql.Open("sqlite", db.Path()); err != nil {
+	if db.db, err = sql.Open("sqlite-hctree", db.Path()); err != nil {
 		t.Fatal(err)
 	}
 	defer db.db.Close()
@@ -2339,7 +2479,7 @@ func TestDB_execCheckpoint_CanceledContextRestoresGuard(t *testing.T) {
 		}
 	})
 
-	sqldb, err := sql.Open("sqlite", db.Path())
+	sqldb, err := sql.Open("sqlite-hctree", db.Path())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2405,7 +2545,7 @@ func TestDB_releaseReadLock_DoubleRollback(t *testing.T) {
 	}
 
 	// Open SQL connection to create a WAL database
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2484,7 +2624,7 @@ func testCheckpointSnapshot(t *testing.T, mode string) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2569,7 +2709,7 @@ func TestDB_PersistWALOnEveryConnection(t *testing.T) {
 	ctx := t.Context()
 	dbPath := filepath.Join(t.TempDir(), "db")
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2625,7 +2765,7 @@ func TestDB_CloseKeepsWALAfterMonitorCheckpoint(t *testing.T) {
 	dbPath := filepath.Join(t.TempDir(), "db")
 	client := &testReplicaClient{dir: t.TempDir()}
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2690,7 +2830,7 @@ func TestDB_CloseKeepsWALAfterMonitorCheckpoint(t *testing.T) {
 	}
 	defer func() { _ = db2.Close(ctx) }()
 
-	sqldb2, err := sql.Open("sqlite", dbPath)
+	sqldb2, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2730,7 +2870,7 @@ func TestDB_MultipleCheckpointsWithWrites(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2940,7 +3080,7 @@ func TestDB_IdleCheckpointSnapshotLoop(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3024,7 +3164,7 @@ func TestDB_Issue994_RunawayDiskUsage(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3142,7 +3282,7 @@ func TestDB_WALPageCoverage_AllNewPagesPresent(t *testing.T) {
 	dir := t.TempDir()
 	dbPath := filepath.Join(dir, "db")
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3222,7 +3362,7 @@ func TestDB_WriteLTXFromWAL_PageGrowthCoverage(t *testing.T) {
 	}
 	defer db.Close(context.Background())
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3489,7 +3629,7 @@ func TestDB_Sync_CompactionValidAfterGrowthAndCheckpoint(t *testing.T) {
 	}
 	defer db.Close(context.Background())
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3606,7 +3746,7 @@ func TestDB_CheckpointCreatesSnapshotL0(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -3741,7 +3881,7 @@ func TestDB_CheckpointPageGapWithConcurrentWrites(t *testing.T) {
 		}
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4198,7 +4338,7 @@ func TestVerifyAndSync_DelaysStateMutationUntilApply(t *testing.T) {
 		_ = db.Close(context.Background())
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4350,7 +4490,7 @@ func TestApplySyncExecutor_PreservesInvalidatedPosCache(t *testing.T) {
 		_ = db.Close(context.Background())
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4404,7 +4544,7 @@ func TestReplicaMonitor_IdleRecordsSyncHealth(t *testing.T) {
 		_ = db.Close(context.Background())
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4460,7 +4600,7 @@ func TestReplicaMonitor_RecoversFromPositionError(t *testing.T) {
 		_ = db.Close(context.Background())
 	}()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4538,7 +4678,7 @@ func TestDB_CloseWithCanceledContextStillCleansUp(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4617,7 +4757,7 @@ func runSyncRestoreIntegrity(t *testing.T, cfg syncRestoreIntegrityConfig) {
 	}
 	t.Cleanup(func() { _ = db.Close(context.Background()) })
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4665,7 +4805,7 @@ func runSyncRestoreIntegrity(t *testing.T, cfg syncRestoreIntegrityConfig) {
 		t.Fatalf("restore: %v", err)
 	}
 
-	restoredDB, err := sql.Open("sqlite", restorePath)
+	restoredDB, err := sql.Open("sqlite-hctree", restorePath)
 	if err != nil {
 		t.Fatalf("open restored db: %v", err)
 	}
@@ -4802,7 +4942,7 @@ func TestDB_SnapshotClosesReaderWhenReplicaReturnsEarly(t *testing.T) {
 	}
 	defer func() { _ = db.Close(context.Background()) }()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4855,7 +4995,7 @@ func TestDB_SnapshotReaderConsistentDuringConcurrentCheckpoints(t *testing.T) {
 	}
 	defer func() { _ = db.Close(context.Background()) }()
 
-	sqldb, err := sql.Open("sqlite", dbPath)
+	sqldb, err := sql.Open("sqlite-hctree", dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -4992,7 +5132,7 @@ func TestDB_SnapshotReaderConsistentDuringConcurrentCheckpoints(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		restoredDB, err := sql.Open("sqlite", restorePath)
+		restoredDB, err := sql.Open("sqlite-hctree", restorePath)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -5096,7 +5236,7 @@ func TestDB_ReadLockSurvivesContextCancel(t *testing.T) {
 		}
 		t.Cleanup(func() { _ = db.Close(context.Background()) })
 
-		sqldb, err := sql.Open("sqlite", dbPath)
+		sqldb, err := sql.Open("sqlite-hctree", dbPath)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -5156,7 +5296,7 @@ func mustOpenMetricsDB(t *testing.T, path string) *DB {
 
 func mustWriteAndSyncMetricsDB(t *testing.T, db *DB) {
 	t.Helper()
-	sqldb, err := sql.Open("sqlite", db.Path())
+	sqldb, err := sql.Open("sqlite-hctree", db.Path())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -5478,7 +5618,7 @@ func TestDB_CheckpointPassive_CachesLastLTXPage(t *testing.T) {
 		t.Run(fmt.Sprintf("cold=%v", cold), func(t *testing.T) {
 			ctx := t.Context()
 			path := filepath.Join(t.TempDir(), "db")
-			sqldb, err := sql.Open("sqlite", path)
+			sqldb, err := sql.Open("sqlite-hctree", path)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -5574,7 +5714,7 @@ func TestDB_WALIndexMaxFrame(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			ctx := t.Context()
 			path := filepath.Join(t.TempDir(), "db")
-			sqldb, err := sql.Open("sqlite", path)
+			sqldb, err := sql.Open("sqlite-hctree", path)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -6072,7 +6212,7 @@ func TestDB_Compact_ReturnsL0RetentionError(t *testing.T) {
 			t.Error(err)
 		}
 	})
-	sqldb, err := sql.Open("sqlite", db.Path())
+	sqldb, err := sql.Open("sqlite-hctree", db.Path())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -6159,7 +6299,7 @@ func newWALResetTestDB(t *testing.T) (*DB, *sql.DB) {
 			t.Error(err)
 		}
 	})
-	sqldb, err := sql.Open("sqlite", db.Path())
+	sqldb, err := sql.Open("sqlite-hctree", db.Path())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -6233,7 +6373,7 @@ func assertWALResetRestore(t *testing.T, db *DB, want int) *sql.DB {
 	if err := restored.Replica.Restore(ctx, RestoreOptions{OutputPath: path}); err != nil {
 		t.Fatal(err)
 	}
-	sqldb, err := sql.Open("sqlite", path)
+	sqldb, err := sql.Open("sqlite-hctree", path)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -6945,7 +7085,7 @@ func TestDB_PassiveCheckpoint_AppWriteBeforeSeqBump(t *testing.T) {
 					}
 					defer func() { _ = db.Close(ctx) }()
 
-					app, err := sql.Open("sqlite", dbPath)
+					app, err := sql.Open("sqlite-hctree", dbPath)
 					if err != nil {
 						t.Fatal(err)
 					}
@@ -6995,7 +7135,7 @@ func TestDB_PassiveCheckpoint_AppWriteBeforeSeqBump(t *testing.T) {
 					if err := db.Replica.Restore(ctx, opt); err != nil {
 						t.Fatal(err)
 					}
-					restored, err := sql.Open("sqlite", opt.OutputPath)
+					restored, err := sql.Open("sqlite-hctree", opt.OutputPath)
 					if err != nil {
 						t.Fatal(err)
 					}
@@ -7232,7 +7372,7 @@ func TestDB_OpenReturnsLocalInitializationError(t *testing.T) {
 	t.Run("MetaPathBlockedResetsPageSize", func(t *testing.T) {
 		dir := t.TempDir()
 		path := filepath.Join(dir, "db")
-		sqldb, err := sql.Open("sqlite", path)
+		sqldb, err := sql.Open("sqlite-hctree", path)
 		if err != nil {
 			t.Fatal(err)
 		}

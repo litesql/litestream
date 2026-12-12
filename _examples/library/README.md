@@ -81,7 +81,7 @@ import (
     "database/sql"
     "github.com/benbjohnson/litestream"
     "github.com/benbjohnson/litestream/file"  // or s3, gs, abs, etc.
-    _ "modernc.org/sqlite"
+    _ "github.com/litesql/sqlite"
 )
 
 // 1. Create database wrapper
@@ -113,7 +113,7 @@ defer store.Close(context.Background())
 // 7. Open your app's SQLite connection for normal database operations
 // Use DSN params for PRAGMAs to ensure they apply to all connections in the pool
 dsn := fmt.Sprintf("file:%s?_pragma=busy_timeout(5000)&_pragma=journal_mode(wal)", "/path/to/db.sqlite")
-sqlDB, err := sql.Open("sqlite", dsn)
+sqlDB, err := sql.Open("sqlite-hctree", dsn)
 if err != nil { ... }
 defer sqlDB.Close()
 ```
