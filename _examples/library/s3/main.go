@@ -29,8 +29,8 @@ import (
 
 	_ "github.com/litesql/sqlite"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/s3"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/s3"
 )
 
 const dbPath = "./myapp.db"

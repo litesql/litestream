@@ -11,8 +11,8 @@ import (
 
 	_ "github.com/litesql/sqlite"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/file"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/file"
 )
 
 func TestLibraryExampleFileBackend(t *testing.T) {
