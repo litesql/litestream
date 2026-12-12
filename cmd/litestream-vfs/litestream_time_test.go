@@ -9,8 +9,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 // TestVFS_LitestreamTimeAdvancesOnPoll verifies that litestream_time() advances

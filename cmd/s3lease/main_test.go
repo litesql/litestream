@@ -23,8 +23,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/benbjohnson/litestream"
-	litestreams3 "github.com/benbjohnson/litestream/s3"
+	"github.com/litesql/litestream"
+	litestreams3 "github.com/litesql/litestream/s3"
 )
 
 func TestRunConfig_Validate(t *testing.T) {

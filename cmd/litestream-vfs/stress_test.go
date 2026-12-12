@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 func TestVFS_RaceStressHarness(t *testing.T) {

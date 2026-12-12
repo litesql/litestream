@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 // StartCommand represents the command to start replication for a database.

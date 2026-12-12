@@ -14,9 +14,9 @@ import (
 
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 // TestRestore_FormatConsistency tests that backups created by the current version

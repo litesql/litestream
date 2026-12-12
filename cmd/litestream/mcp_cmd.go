@@ -10,7 +10,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/benbjohnson/litestream/internal"
+	"github.com/litesql/litestream/internal"
 )
 
 // MCPCommand runs a standalone Litestream MCP server over stdio (default) or HTTP.

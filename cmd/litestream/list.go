@@ -10,7 +10,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 // ListCommand represents the command to list all managed databases.

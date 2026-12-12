@@ -16,7 +16,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 	"github.com/aws/smithy-go"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 const (

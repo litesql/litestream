@@ -9,7 +9,7 @@ import (
 	"log/slog"
 	"maps"
 
-	"github.com/benbjohnson/litestream/internal"
+	"github.com/litesql/litestream/internal"
 )
 
 // WALReader wraps an io.Reader and parses SQLite WAL frames.

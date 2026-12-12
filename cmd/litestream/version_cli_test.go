@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	main "github.com/benbjohnson/litestream/cmd/litestream"
+	main "github.com/litesql/litestream/cmd/litestream"
 )
 
 func TestVersionCommand_Default(t *testing.T) {

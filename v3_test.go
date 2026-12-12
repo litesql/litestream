@@ -3,7 +3,7 @@ package litestream_test
 import (
 	"testing"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 func TestPosV3_IsZero(t *testing.T) {

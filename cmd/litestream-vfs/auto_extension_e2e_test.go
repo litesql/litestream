@@ -11,7 +11,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/benbjohnson/litestream/file"
+	"github.com/litesql/litestream/file"
 )
 
 // TestAutoExtension_E2E_OrdinaryConnectionStillOpens loads the extension, reads

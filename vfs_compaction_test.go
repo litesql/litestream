@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/file"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/file"
 )
 
 func TestVFSFile_Compact(t *testing.T) {

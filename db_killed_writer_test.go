@@ -13,8 +13,8 @@ import (
 
 	"github.com/litesql/sqlite"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 // TestDB_WriterKilledBeforeWALIndexUpdate simulates a writer killed with

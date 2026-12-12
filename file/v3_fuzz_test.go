@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/file"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/file"
 )
 
 func FuzzV3WALSegmentOrdering(f *testing.F) {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/benbjohnson/litestream/internal"
+	"github.com/litesql/litestream/internal"
 )
 
 func TestInitLog_PrettyHandler(t *testing.T) {
@@ -81,8 +81,8 @@ func TestReplaceAttr_NonTraceLevelUnchanged(t *testing.T) {
 
 func TestReplaceAttr_SourceCleaning(t *testing.T) {
 	src := &slog.Source{
-		Function: "github.com/benbjohnson/litestream/db.(*DB).Replicate",
-		File:     "github.com/benbjohnson/litestream/db.go",
+		Function: "github.com/litesql/litestream/db.(*DB).Replicate",
+		File:     "github.com/litesql/litestream/db.go",
 		Line:     211,
 	}
 	a := slog.Attr{Key: slog.SourceKey, Value: slog.AnyValue(src)}
@@ -101,17 +101,17 @@ func TestCleanSourcePath(t *testing.T) {
 	}{
 		{
 			name: "module prefix stripped",
-			file: "github.com/benbjohnson/litestream/db.go",
+			file: "github.com/litesql/litestream/db.go",
 			want: "db.go",
 		},
 		{
 			name: "nested path",
-			file: "github.com/benbjohnson/litestream/internal/internal.go",
+			file: "github.com/litesql/litestream/internal/internal.go",
 			want: "internal/internal.go",
 		},
 		{
 			name: "absolute with module path",
-			file: "/Users/dev/go/pkg/mod/github.com/benbjohnson/litestream@v0.5.0/db.go",
+			file: "/Users/dev/go/pkg/mod/github.com/litesql/litestream@v0.5.0/db.go",
 			want: "db.go",
 		},
 		{

@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	main "github.com/benbjohnson/litestream/cmd/litestream"
+	main "github.com/litesql/litestream/cmd/litestream"
 )
 
 func TestStatusCommand_Run(t *testing.T) {

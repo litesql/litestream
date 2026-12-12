@@ -17,9 +17,9 @@ import (
 
 	"github.com/superfly/ltx"
 
-	litestream "github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	litestream "github.com/litesql/litestream"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 func TestRestoreCommand_FollowIntervalFlag(t *testing.T) {

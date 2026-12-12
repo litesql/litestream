@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/internal/testingutil"
-	"github.com/benbjohnson/litestream/mock"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/internal/testingutil"
+	"github.com/litesql/litestream/mock"
 )
 
 func TestStore_SyncDB_ConcurrentCapture(t *testing.T) {

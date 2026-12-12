@@ -15,9 +15,9 @@ import (
 	"github.com/pierrec/lz4/v4"
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 
-	"github.com/benbjohnson/litestream/file"
+	"github.com/litesql/litestream/file"
 )
 
 func TestReplicaClient_Path(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/benbjohnson/litestream/internal"
+	"github.com/litesql/litestream/internal"
 )
 
 func TestFsyncDir(t *testing.T) {

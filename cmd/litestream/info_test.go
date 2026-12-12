@@ -7,9 +7,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/benbjohnson/litestream"
-	main "github.com/benbjohnson/litestream/cmd/litestream"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream"
+	main "github.com/litesql/litestream/cmd/litestream"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 var testSocketCounter atomic.Uint64

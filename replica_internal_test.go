@@ -23,7 +23,7 @@ import (
 
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream/internal"
+	"github.com/litesql/litestream/internal"
 
 	_ "github.com/litesql/sqlite"
 )

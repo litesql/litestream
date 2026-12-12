@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/internal"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/internal"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 type syncBuffer struct {

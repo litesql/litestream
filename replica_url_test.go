@@ -9,15 +9,15 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/abs"
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/gs"
-	"github.com/benbjohnson/litestream/nats"
-	"github.com/benbjohnson/litestream/oss"
-	"github.com/benbjohnson/litestream/s3"
-	"github.com/benbjohnson/litestream/sftp"
-	"github.com/benbjohnson/litestream/webdav"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/abs"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/gs"
+	"github.com/litesql/litestream/nats"
+	"github.com/litesql/litestream/oss"
+	"github.com/litesql/litestream/s3"
+	"github.com/litesql/litestream/sftp"
+	"github.com/litesql/litestream/webdav"
 )
 
 func TestNewReplicaClientFromURL(t *testing.T) {

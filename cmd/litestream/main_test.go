@@ -19,13 +19,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/benbjohnson/litestream"
-	main "github.com/benbjohnson/litestream/cmd/litestream"
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/gs"
-	"github.com/benbjohnson/litestream/nats"
-	"github.com/benbjohnson/litestream/s3"
-	"github.com/benbjohnson/litestream/sftp"
+	"github.com/litesql/litestream"
+	main "github.com/litesql/litestream/cmd/litestream"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/gs"
+	"github.com/litesql/litestream/nats"
+	"github.com/litesql/litestream/s3"
+	"github.com/litesql/litestream/sftp"
 )
 
 func TestMain_RunHelp(t *testing.T) {

@@ -26,8 +26,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 func TestMainRequiredArgumentErrorsIncludeTryHints(t *testing.T) {

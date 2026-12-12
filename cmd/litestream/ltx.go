@@ -9,8 +9,8 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/internal"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/internal"
 )
 
 // LTXCommand represents a command to list LTX files for a database.

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 func TestResetCommand_RunDryRun(t *testing.T) {

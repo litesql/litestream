@@ -40,7 +40,7 @@ import (
 	"github.com/pierrec/lz4/v4"
 	"github.com/superfly/ltx"
 
-	litestream "github.com/benbjohnson/litestream"
+	litestream "github.com/litesql/litestream"
 )
 
 // mockAPIError implements smithy.APIError for testing

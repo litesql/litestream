@@ -26,7 +26,7 @@ import (
 	"github.com/superfly/ltx"
 	"golang.org/x/sync/semaphore"
 
-	"github.com/benbjohnson/litestream/internal"
+	"github.com/litesql/litestream/internal"
 )
 
 // Default DB settings.

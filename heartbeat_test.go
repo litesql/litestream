@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 func TestHeartbeatClient_Ping(t *testing.T) {

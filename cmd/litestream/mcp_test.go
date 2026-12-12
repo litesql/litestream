@@ -25,8 +25,8 @@ import (
 	_ "github.com/litesql/sqlite"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/file"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/file"
 )
 
 func setupMCPFixture(t *testing.T, dbName string) (dbPath, replicaDir, configPath string) {

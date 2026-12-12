@@ -16,9 +16,9 @@ import (
 
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/mock"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/mock"
 )
 
 func TestCompactor_SnapshotBaselineWarnsOnce(t *testing.T) {
@@ -1410,7 +1410,7 @@ func (s *leakCheckStream) isClosed() bool {
 func countCompactorPipeWriters() int {
 	buf := make([]byte, 2<<20)
 	n := runtime.Stack(buf, true)
-	return strings.Count(string(buf[:n]), "github.com/benbjohnson/litestream.(*Compactor).Compact.func")
+	return strings.Count(string(buf[:n]), "github.com/litesql/litestream.(*Compactor).Compact.func")
 }
 
 func TestCompactor_CompactJoinsProducerOnWriteError(t *testing.T) {

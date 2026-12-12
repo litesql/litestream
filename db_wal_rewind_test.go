@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/internal/testingutil"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/internal/testingutil"
 )
 
 // TestDB_SnapshotAfterWALRewind simulates a power loss under

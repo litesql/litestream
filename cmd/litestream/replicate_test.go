@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	main "github.com/benbjohnson/litestream/cmd/litestream"
+	main "github.com/litesql/litestream/cmd/litestream"
 )
 
 func TestReplicateCommand_ParseFlags_OnceFlags(t *testing.T) {

@@ -18,8 +18,8 @@ import (
 
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/webdav"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/webdav"
 )
 
 func TestReplicaClient_Type(t *testing.T) {

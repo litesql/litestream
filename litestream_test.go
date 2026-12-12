@@ -12,7 +12,7 @@ import (
 	_ "github.com/litesql/sqlite"
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 func TestChecksum(t *testing.T) {

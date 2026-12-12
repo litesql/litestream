@@ -12,8 +12,8 @@ import (
 
 	_ "golang.org/x/crypto/x509roots/fallback"
 
-	"github.com/benbjohnson/litestream"
-	litestreams3 "github.com/benbjohnson/litestream/s3"
+	"github.com/litesql/litestream"
+	litestreams3 "github.com/litesql/litestream/s3"
 )
 
 const (

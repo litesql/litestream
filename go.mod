@@ -1,4 +1,4 @@
-module github.com/benbjohnson/litestream
+module github.com/litesql/litestream
 
 go 1.26.0
 

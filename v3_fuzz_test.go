@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 func FuzzV3SnapshotFilename(f *testing.F) {

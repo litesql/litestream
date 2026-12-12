@@ -23,17 +23,17 @@ import (
 
 	"github.com/psanford/sqlite3vfs"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 
 	// Import all replica backends to register their URL factories.
-	_ "github.com/benbjohnson/litestream/abs"
-	_ "github.com/benbjohnson/litestream/file"
-	_ "github.com/benbjohnson/litestream/gs"
-	_ "github.com/benbjohnson/litestream/nats"
-	_ "github.com/benbjohnson/litestream/oss"
-	_ "github.com/benbjohnson/litestream/s3"
-	_ "github.com/benbjohnson/litestream/sftp"
-	_ "github.com/benbjohnson/litestream/webdav"
+	_ "github.com/litesql/litestream/abs"
+	_ "github.com/litesql/litestream/file"
+	_ "github.com/litesql/litestream/gs"
+	_ "github.com/litesql/litestream/nats"
+	_ "github.com/litesql/litestream/oss"
+	_ "github.com/litesql/litestream/s3"
+	_ "github.com/litesql/litestream/sftp"
+	_ "github.com/litesql/litestream/webdav"
 )
 
 func main() {}

@@ -13,7 +13,7 @@ import (
 
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 func TestLTXCommand_Run_JSONOutput(t *testing.T) {

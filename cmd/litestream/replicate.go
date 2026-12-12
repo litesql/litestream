@@ -17,15 +17,15 @@ import (
 	"github.com/mattn/go-shellwords"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/abs"
-	"github.com/benbjohnson/litestream/file"
-	"github.com/benbjohnson/litestream/gs"
-	"github.com/benbjohnson/litestream/internal"
-	"github.com/benbjohnson/litestream/nats"
-	"github.com/benbjohnson/litestream/oss"
-	"github.com/benbjohnson/litestream/s3"
-	"github.com/benbjohnson/litestream/sftp"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/abs"
+	"github.com/litesql/litestream/file"
+	"github.com/litesql/litestream/gs"
+	"github.com/litesql/litestream/internal"
+	"github.com/litesql/litestream/nats"
+	"github.com/litesql/litestream/oss"
+	"github.com/litesql/litestream/s3"
+	"github.com/litesql/litestream/sftp"
 )
 
 // ReplicateCommand represents a command that continuously replicates SQLite databases.

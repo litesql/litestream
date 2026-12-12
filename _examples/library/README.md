@@ -79,8 +79,8 @@ This example:
 import (
     "context"
     "database/sql"
-    "github.com/benbjohnson/litestream"
-    "github.com/benbjohnson/litestream/file"  // or s3, gs, abs, etc.
+    "github.com/litesql/litestream"
+    "github.com/litesql/litestream/file"  // or s3, gs, abs, etc.
     _ "github.com/litesql/sqlite"
 )
 

@@ -20,8 +20,8 @@ import (
 	"github.com/superfly/ltx"
 	"golang.org/x/crypto/ssh"
 
-	"github.com/benbjohnson/litestream"
-	"github.com/benbjohnson/litestream/internal"
+	"github.com/litesql/litestream"
+	"github.com/litesql/litestream/internal"
 )
 
 func init() {

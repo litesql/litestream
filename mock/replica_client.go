@@ -7,7 +7,7 @@ import (
 
 	"github.com/superfly/ltx"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 var _ litestream.ReplicaClient = (*ReplicaClient)(nil)

@@ -9,7 +9,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/benbjohnson/litestream"
+	"github.com/litesql/litestream"
 )
 
 func TestWALReader(t *testing.T) {
